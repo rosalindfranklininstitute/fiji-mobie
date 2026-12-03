@@ -92,7 +92,7 @@ jobs:
           DIGEST_VGL: ${{ steps.build-vgl.outputs.digest }}
           IDENTITY: https://github.com/${{ github.repository }}/.github/workflows/build-publish.yml@${{ github.ref }}
         run: |
-          for d in "${DIGEST_NAPARI}" "${DIGEST_VGL}"; do
+          for d in "${DIGEST}" "${DIGEST_VGL}"; do
             cosign verify "${{ env.IMAGE }}@${d}" \
               --certificate-identity "${IDENTITY}" \
               --certificate-oidc-issuer https://token.actions.githubusercontent.com
