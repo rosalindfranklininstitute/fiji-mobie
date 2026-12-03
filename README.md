@@ -49,4 +49,4 @@ docker buildx imagetools inspect quay.io/rosalindfranklininstitute/fiji-mobie:20
 
 ## Licence information
 
-The container image and Fiji are licensed under GNU General Public License v3. ImageJ2 core and MoBIE are licensed under BSD-2-Clause license, and MorphoLibJ under a GNU General Public License. Other bundled components may have different licenses; see `/opt/Fiji/licenses`.
+The container image and Fiji are licensed under a GNU General Public License v3. ImageJ2 core and MoBIE are licensed under BSD-2-Clause license, and MorphoLibJ under a GNU General Public License. Other bundled components may have different licenses; see `/opt/Fiji/licenses`.
