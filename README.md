@@ -1,16 +1,19 @@
 # fiji-mobie
 
-Container image for [Fiji](https://imagej.net/software/fiji/), an image processing distribution based on ImageJ, with the [MoBIE](https://mobie.github.io/) plugin installed for viewing and sharing multi-modal volume imaging data.
+Container image for [Fiji](https://imagej.net/software/fiji/), an image processing distribution based on ImageJ, with the [MoBIE](https://mobie.github.io/) plugin installed for viewing and sharing multi-modal volume imaging data. Since November 2026, images also include the BigVolumeBrowser for use with MoBIE as well as the MorphoLibJ morphology methods and plugins from INRA-IJPB Modeling and Digital Imaging lab.
 
 - User documentation for container: [rosalindfranklininstitute.github.io/volume-em-container-documentation](https://rosalindfranklininstitute.github.io/volume-em-container-documentation/software/fiji/)
 - MoBIE documentation: [mobie.github.io](https://mobie.github.io/)
+- MorphoLibj: [imagej.net/plugins/morpholibj](https://imagej.net/plugins/morpholibj)
 
 Images are published at [quay.io/rosalindfranklininstitute/fiji-mobie](https://quay.io/repository/rosalindfranklininstitute/fiji-mobie).
 
 If you notice a problem or have a suggestion for the container builds, please [open an issue](https://github.com/rosalindfranklininstitute/fiji-mobie/issues).
 
 ## Tags
-Images are tagged with the UTC build date, e.g., `fiji-mobie:20261029`. As the build install MoBIE from its update site and runs the Fiji updater, the image containers Fiji and MoBIE as they were on the build date (the MoBIE site is rolling, and its jars assume the library versions in the current Fiji site).
+Images are tagged with the build date, e.g., `fiji-mobie:20261127`, with `latest` typically used to indicate the most recent tested build. 
+ Since November 2026, images are built using the **stable** release branch of fiji, for reliable compatability between plugins. In addition, a `-vgl`
+tag was introduced for a build with VritualGL, for hardware accelerated rendering in some plugins (e.g. BigVolumeBrowser).
 
 ## Building a new image
 
@@ -20,13 +23,6 @@ To build locally, use `docker build --no-cache .`, otherwise cached layers may c
 
 ### Other maintenance
 Occasionally, action versions in the GitHub workflow may need updating.
-
-2026-10-29: The Dockerfile contains a workaround for MoBIE, which should be removed once fixed upstream, that adds the AWS SDK v1 jars to Fiji. See the [Known issues](#known-issues).
-
-## Known issues
-
-- **AWS SDK v1.** Current Fiji no longer ships the AWS SDK v1 libraries that MoBIE still uses, which makes MoBIE fail with `NoClassDefFoundError: com/amazonaws/services/s3/model/S3ObjectInputStream`. See [mobie-viewer-fiji#1336](https://github.com/mobie/mobie-viewer-fiji/issues/1336). The Dockerfile adds the required jars from Maven Central.
-- **BigVolumeViewer.** Some commands (e.g. **Plugins > Debug > Dump Stack**) report `NoClassDefFoundError: bvv/vistools/BvvHandle`, as the BigVolumeViewer library is not included. This does not affect opening MoBIE projects.
 
 ## Image verification and metadata
 
@@ -40,17 +36,17 @@ Note a signature shows who built the image, not that Fiji, MoBIE or the Ubuntu p
 
 Each image also carries build provenance and a software bill of materials (SBOM), which can be read with:
 ```bash
-docker buildx imagetools inspect quay.io/rosalindfranklininstitute/fiji-mobie:20261029 --format '{{ json .Provenance }}'
-docker buildx imagetools inspect quay.io/rosalindfranklininstitute/fiji-mobie:20261029 --format '{{ json .SBOM }}'
+docker buildx imagetools inspect quay.io/rosalindfranklininstitute/fiji-mobie:20261127 --format '{{ json .Provenance }}'
+docker buildx imagetools inspect quay.io/rosalindfranklininstitute/fiji-mobie:20261127 --format '{{ json .SBOM }}'
 ```
 
 The SBOM lists the Java libraries in Fiji as well as the Ubuntu packages, so it can be used to find the versions in an image, e.g. for MoBIE and ImageJ:
 
 ```bash
-docker buildx imagetools inspect quay.io/rosalindfranklininstitute/fiji-mobie:20261029 --format '{{ json .SBOM }}' \
+docker buildx imagetools inspect quay.io/rosalindfranklininstitute/fiji-mobie:20261127 --format '{{ json .SBOM }}' \
   | jq -r '.SPDX.packages[] | select(.name | test("^(mobie-viewer-fiji|
 ```
 
-## Licence
+## Licence information
 
-The container image and Fiji are licensed under GNU General Public License v3. ImageJ2 core and MoBIE are licensed under BSD-2-Clause license. Other bundled components may have different licenses; see `/opt/Fiji/licenses`.
+The container image and Fiji are licensed under GNU General Public License v3. ImageJ2 core and MoBIE are licensed under BSD-2-Clause license, and MorphoLibJ under a GNU General Public License. Other bundled components may have different licenses; see `/opt/Fiji/licenses`.
