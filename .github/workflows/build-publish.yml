@@ -7,6 +7,10 @@ on:
         description: Also set the latest tag
         type: boolean
         default: false
+      virtualgl_version:
+        description: VirtualGL version for -vgl tag (e.g. 3.1.5)
+        type: string
+        default: '3.1.5'
 
 jobs:
   build-container:
