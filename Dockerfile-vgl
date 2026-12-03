@@ -1,0 +1,37 @@
+ARG BASE_IMAGE=fiji-mobie:stable
+FROM ${BASE_IMAGE}
+
+ARG BASE_IMAGE
+ARG VIRTUALGL_VERSION=3.1.5
+# Optional: SHA-256 of the .deb (no checksum file is published). Empty = not checked.
+ARG DEBIAN_FRONTEND=noninteractive
+
+# VirtualGL, for GPU-accelerated OpenGL (e.g. BigVolumeBrowser) on VNC/VirtualGL hosts.
+# Run with: apptainer exec --nv <image> vglrun /opt/Fiji/fiji-linux-x64
+# curl is already in the base image; apt resolves the .deb's dependencies (e.g. libXv).
+RUN f="virtualgl_${VIRTUALGL_VERSION}_amd64.deb" \
+    && curl -fsSL -o "/tmp/${f}" \
+         "https://github.com/VirtualGL/virtualgl/releases/download/${VIRTUALGL_VERSION}/${f}" \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends "/tmp/${f}" \
+    && rm "/tmp/${f}" \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/* \
+    && ls -l /opt/VirtualGL/bin/vglrun
+
+ENV PATH=${PATH}:/opt/VirtualGL/bin
+
+ARG IMAGE_VERSION="dev-vgl"
+ARG IMAGE_REVISION=""
+ARG IMAGE_CREATED=""
+
+LABEL org.opencontainers.image.title="RFI/CCP-volumeEM Fiji with MoBIE (VirtualGL)" \
+      org.opencontainers.image.description="Ubuntu container with Fiji image viewer, MoBIE, BigVolumeBrowser and VirtualGL" \
+      org.opencontainers.image.authors="The Rosalind Franklin Institute, The Collaborative Computational Project for Volume Electron Microscopy" \
+      org.opencontainers.image.source="https://github.com/rosalindfranklininstitute/fiji-mobie" \
+      org.opencontainers.image.documentation="https://rosalindfranklininstitute.github.io/volume-em-container-documentation/software/fiji/" \
+      org.opencontainers.image.licenses="GPL-3.0-only" \
+      org.opencontainers.image.base.name="${BASE_IMAGE}" \
+      org.opencontainers.image.version="${IMAGE_VERSION}" \
+      org.opencontainers.image.revision="${IMAGE_REVISION}" \
+      org.opencontainers.image.created="${IMAGE_CREATED}"
