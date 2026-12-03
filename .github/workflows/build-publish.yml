@@ -65,7 +65,7 @@ jobs:
           provenance: true
           sbom: true
           tags: |
-            ${{ env.IMAGE }}:${{ steps.meta.outputs.version }}-vgl
+            ${{ env.IMAGE }}:${{ steps.times.outputs.tag }}-vgl
             ${{ inputs.latest && format('{0}:latest-vgl', env.IMAGE) || '' }}
           build-args: |
             BASE_IMAGE=${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
