@@ -32,6 +32,7 @@ RUN FIJI_BASE="https://downloads.imagej.net/fiji/stable" \
 # build time (cannot be pinned). The updater also brings the rest of Fiji up to date.
 RUN "${FIJI_DIR}/fiji-linux-x64" --update edit-update-site MoBIE https://sites.imagej.net/MoBIE/ \
     && "${FIJI_DIR}/fiji-linux-x64" --update edit-update-site IJPB-plugins https://sites.imagej.net/IJPB-plugins/ \
+    && "${FIJI_DIR}/fiji-linux-x64" --update edit-update-site BigVolumeBrowser https://sites.imagej.net/BigVolumeBrowser/ \
     && "${FIJI_DIR}/fiji-linux-x64" --update update
 
 # Suppress the updater prompt
