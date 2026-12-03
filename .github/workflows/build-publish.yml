@@ -65,14 +65,14 @@ jobs:
           provenance: true
           sbom: true
           tags: |
-            ${{ env.IMAGE }}:${{ steps.times.outputs.tag }}-vgl
+            ${{ env.IMAGE }}:${{ steps.time.outputs.tag }}-vgl
             ${{ inputs.latest && format('{0}:latest-vgl', env.IMAGE) || '' }}
           build-args: |
             BASE_IMAGE=${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
             VIRTUALGL_VERSION=${{ inputs.virtualgl_version }}
-            IMAGE_VERSION=${{ steps.meta.outputs.version }}-vgl
+            IMAGE_VERSION=${{ steps.time.outputs.tag }}-vgl
             IMAGE_REVISION=${{ github.sha }}
-            IMAGE_CREATED=${{ steps.meta.outputs.created }}
+            IMAGE_CREATED=${{ steps.time.outputs.created }}
 
       - name: Sign images
         env:
